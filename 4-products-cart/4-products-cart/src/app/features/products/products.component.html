@@ -1,0 +1,47 @@
+<h2>Products</h2>
+
+<div class="row">
+  <input #q class="search" style="flex: 1" placeholder="Search products..." [value]="search()" (input)="search.set(q.value)" />
+
+  <select #cat (change)="category.set(cat.value)">
+    <option value="">All categories</option>
+    @for (c of categories(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+
+  <select #s (change)="setSort(s.value)">
+    <option value="default">Sort: default</option>
+    <option value="price-asc">Price: low to high</option>
+    <option value="price-desc">Price: high to low</option>
+    <option value="rating">Top rated</option>
+  </select>
+</div>
+
+@if (loading()) {
+  <p class="muted">Loading products...</p>
+} @else if (error()) {
+  <div class="banner error row">
+    <span>{{ error() }}</span>
+    <span class="spacer"></span>
+    <button class="btn small secondary" (click)="load()">Retry</button>
+  </div>
+} @else {
+  <p class="muted">{{ visible().length }} product(s)</p>
+
+  <div class="grid">
+    @for (p of visible(); track p.id) {
+      <div class="card product">
+        <img [src]="p.thumbnail" [alt]="p.title" loading="lazy" />
+        <h3>{{ p.title }}</h3>
+        <div class="muted">{{ p.category }} &middot; rating {{ p.rating }}</div>
+        <p class="price">{{ p.price | currency }}</p>
+        <button class="btn" [disabled]="p.stock === 0" (click)="cart.add(p)">
+          {{ p.stock === 0 ? 'Out of stock' : cart.qtyOf(p.id) ? 'Add one more (' + cart.qtyOf(p.id) + ' in cart)' : 'Add to cart' }}
+        </button>
+      </div>
+    } @empty {
+      <p class="muted">No products found.</p>
+    }
+  </div>
+}

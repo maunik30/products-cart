@@ -1,0 +1,47 @@
+<h2>Your cart</h2>
+
+@if (ordered()) {
+  <div class="banner success">Order placed. Thank you!</div>
+}
+
+@if (cart.lines().length === 0) {
+  <p class="muted">
+    Your cart is empty. <a routerLink="/products">Continue shopping</a>
+  </p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (l of cart.lines(); track l.id) {
+        <tr>
+          <td>{{ l.title }}</td>
+          <td>{{ l.price | currency }}</td>
+          <td>
+            <span class="qty">
+              <button class="btn small secondary" (click)="cart.decrease(l.id)">-</button>
+              {{ l.qty }}
+              <button class="btn small secondary" (click)="cart.increase(l.id)">+</button>
+            </span>
+          </td>
+          <td>{{ l.price * l.qty | currency }}</td>
+          <td><button class="btn small danger" (click)="cart.remove(l.id)">Remove</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="row card" style="margin-top: 16px">
+    <strong>Total: {{ cart.total() | currency }}</strong>
+    <span class="spacer"></span>
+    <button class="btn secondary" (click)="cart.clear()">Clear cart</button>
+    <button class="btn" (click)="checkout()">Checkout</button>
+  </div>
+}

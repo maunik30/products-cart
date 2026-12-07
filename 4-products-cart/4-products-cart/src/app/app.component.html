@@ -1,0 +1,10 @@
+<header class="nav">
+  <strong>Project 4: Products and cart</strong>
+  <nav>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.count() }})</a>
+  </nav>
+</header>
+<main class="container">
+  <router-outlet />
+</main>
